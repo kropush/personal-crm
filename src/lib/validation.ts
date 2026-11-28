@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { KEEP_IN_TOUCH_FREQUENCIES } from "@/db/keep-in-touch";
+import { isLeapYear } from "@/lib/calendar";
 
 export const CONTACT_LIMITS = {
   name: 120,
@@ -16,8 +17,8 @@ export const NOTE_MAX_LENGTH = 5000;
 export const SAVE_FAILED_MESSAGE =
   "Не удалось сохранить. Проверьте, что база данных запущена, и попробуйте ещё раз.";
 
-// Postgres integer primary keys stop here
-const MAX_ID = 2_147_483_647;
+const MAX_POSTGRES_INTEGER = 2_147_483_647;
+const DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 // Deliberately loose: only catches obvious typos and accepts non-ASCII domains
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,6 +34,37 @@ function optionalText(max: number) {
     .max(max, tooLong(max))
     .transform((value) => value || null);
 }
+
+function parseBirthDatePart(text: string, max: number) {
+  const value = Number(text);
+  return /^\d+$/.test(text) && value >= 1 && value <= max ? value : null;
+}
+
+const birthDateSchema = z
+  .object({ day: z.string().trim(), month: z.string().trim(), year: z.string().trim() })
+  .transform(({ day, month, year }, ctx) => {
+    const birthDay = parseBirthDatePart(day, 31);
+    const birthMonth = parseBirthDatePart(month, 12);
+    const birthYear = parseBirthDatePart(year, MAX_POSTGRES_INTEGER);
+    const date = { birthDay, birthMonth, birthYear };
+    if (!day && !month && !year) return date;
+
+    if (!day || !month) {
+      ctx.addIssue({ code: "custom", message: "Укажите день и месяц рождения" });
+      return z.NEVER;
+    }
+
+    if (birthDay !== null && birthMonth !== null && (!year || birthYear !== null)) {
+      const daysInMonth =
+        birthMonth === 2 && (birthYear === null || isLeapYear(birthYear))
+          ? 29
+          : DAYS_IN_MONTH[birthMonth - 1];
+      if (birthDay <= daysInMonth) return date;
+    }
+
+    ctx.addIssue({ code: "custom", message: "Укажите существующую дату рождения" });
+    return z.NEVER;
+  });
 
 export const contactSchema = z.object({
   name: z
@@ -52,6 +84,7 @@ export const contactSchema = z.object({
       "Проверьте адрес почты: похоже, в нём ошибка",
     )
     .transform((value) => value || null),
+  birthDate: birthDateSchema,
 });
 
 export const noteSchema = z.object({
@@ -62,7 +95,7 @@ export const noteSchema = z.object({
     .max(NOTE_MAX_LENGTH, tooLong(NOTE_MAX_LENGTH)),
 });
 
-export const recordIdSchema = z.number().int().positive().max(MAX_ID);
+export const recordIdSchema = z.number().int().positive().max(MAX_POSTGRES_INTEGER);
 
 // null is "Не задано"
 export const keepInTouchFrequencySchema = z.enum(KEEP_IN_TOUCH_FREQUENCIES).nullable();
@@ -79,10 +112,10 @@ export function parseRecordId(value: string): number | null {
     return null;
   }
   const id = Number(value);
-  return id <= MAX_ID ? id : null;
+  return id <= MAX_POSTGRES_INTEGER ? id : null;
 }
 
-export type ContactFormValues = Record<keyof typeof CONTACT_LIMITS, string> & {
+export type ContactFormValues = z.input<typeof contactSchema> & {
   groupIds: string[];
   newGroupName: string;
   newGroupNames: string[];

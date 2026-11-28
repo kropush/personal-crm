@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ContactList, ContactListSkeleton } from "@/components/contact-list";
 import { ContactSearch, ContactSearchFallback } from "@/components/contact-search";
 import { ReachOutSection, ReachOutSectionSkeleton } from "@/components/reach-out-section";
+import { UpcomingBirthdays } from "@/components/upcoming-birthdays";
 import { listGroups } from "@/lib/groups";
 import { requireUser } from "@/lib/session";
 
@@ -14,6 +15,10 @@ export default function ContactsPage({ searchParams }: PageProps<"/">) {
 
       <Suspense fallback={<ContactSearchFallback />}>
         <ContactSearchWithGroups />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <UpcomingBirthdays searchParams={searchParams} />
       </Suspense>
 
       <Suspense fallback={<ReachOutSectionSkeleton />}>

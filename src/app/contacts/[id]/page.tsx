@@ -14,7 +14,7 @@ import { NoteForm } from "@/components/note-form";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getContact, getKeepInTouchStatus, getNotes } from "@/lib/contacts";
-import { formatDateTime, getPhoneHref } from "@/lib/format";
+import { formatBirthDate, formatDateTime, getPhoneHref } from "@/lib/format";
 import { getContactGroups } from "@/lib/groups";
 import { requireUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
@@ -61,7 +61,11 @@ async function ContactCard({ params }: { params: Params }) {
     notFound();
   }
   const phoneHref = contact.phone ? getPhoneHref(contact.phone) : null;
-  const hasDetails = contact.howWeMet || contact.phone || contact.email;
+  const birthDate =
+    contact.birthDay !== null && contact.birthMonth !== null
+      ? formatBirthDate(contact.birthDay, contact.birthMonth, contact.birthYear)
+      : null;
+  const hasDetails = contact.howWeMet || contact.phone || contact.email || birthDate;
 
   return (
     <>
@@ -125,6 +129,7 @@ async function ContactCard({ params }: { params: Params }) {
                   </a>
                 </Detail>
               )}
+              {birthDate && <Detail label="Дата рождения">{birthDate}</Detail>}
             </dl>
           )}
         </div>

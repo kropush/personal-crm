@@ -39,6 +39,7 @@ const contactState: ContactFormState = {
     howWeMet: "",
     phone: "",
     email: "",
+    birthDate: { day: "", month: "", year: "" },
     groupIds: [],
     newGroupName: "",
     newGroupNames: [],
@@ -83,7 +84,12 @@ describe.runIf(testPostgresPort > 0)("contact ownership in server actions", () =
         "insert into contact_groups (contact_id, group_id, owner_id) values ($1, $2, 'a'), ($3, $4, 'b') returning *",
         [a.id, aGroup.id, b.id, bGroup.id],
       );
-      const contactForm = form({ name: "Changed" });
+      const contactForm = form({
+        name: "Changed",
+        birthDay: "14",
+        birthMonth: "6",
+        birthYear: "1991",
+      });
       const noteForm = form({ body: "New note" });
       const groupForm = form({ name: "Renamed" });
       ownerId = undefined;

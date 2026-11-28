@@ -129,6 +129,27 @@ export async function countContacts(ownerId: string, groupId?: number) {
   );
 }
 
+export async function findContactsWithBirthdays(ownerId: string, groupId?: number) {
+  const db = getDb();
+  return db
+    .select({
+      id: contacts.id,
+      name: contacts.name,
+      birthDay: contacts.birthDay,
+      birthMonth: contacts.birthMonth,
+      birthYear: contacts.birthYear,
+    })
+    .from(contacts)
+    .where(
+      and(
+        eq(contacts.ownerId, ownerId),
+        isNotNull(contacts.birthDay),
+        groupId === undefined ? undefined : belongsToGroup(db, ownerId, groupId),
+      ),
+    )
+    .orderBy(asc(contacts.name), asc(contacts.id));
+}
+
 // Wrapped in cache() so the page and its metadata share one query per request
 export const getContact = cache(async (ownerId: string, id: number) => {
   const [contact] = await getDb().select().from(contacts).where(ownedContact(ownerId, id)).limit(1);
@@ -144,7 +165,10 @@ export async function getNotes(ownerId: string, contactId: number) {
     .orderBy(desc(notes.createdAt), desc(notes.id));
 }
 
-type ContactDetails = Pick<NewContact, "name" | "about" | "howWeMet" | "phone" | "email">;
+export type ContactDetails = Pick<
+  NewContact,
+  "name" | "about" | "howWeMet" | "phone" | "email" | "birthDay" | "birthMonth" | "birthYear"
+>;
 
 type TransactionCallback = Parameters<ReturnType<typeof getDb>["transaction"]>[0];
 type ContactTransaction = Parameters<TransactionCallback>[0];

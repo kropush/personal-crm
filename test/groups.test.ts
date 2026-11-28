@@ -51,6 +51,7 @@ const emptyContactState: ContactFormState = {
     howWeMet: "",
     phone: "",
     email: "",
+    birthDate: { day: "", month: "", year: "" },
     groupIds: [],
     newGroupName: "",
     newGroupNames: [],
