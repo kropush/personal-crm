@@ -1,0 +1,45 @@
+name: Deploy prod
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full commit SHA (leave empty for the latest successful staging deployment)
+        type: string
+      rollback:
+        description: Roll back to the previous working production release
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-prod
+  queue: max
+
+permissions:
+  actions: read
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    name: Deploy to prod
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Deploy production
+        run: deploy/ci-deploy.sh prod
+        env:
+          DEPLOY_SHA: ${{ inputs.sha }}
+          DEPLOY_ROLLBACK: ${{ inputs.rollback }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clean up old GHCR builds
+        run: bash deploy/prune-registry.sh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

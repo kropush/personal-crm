@@ -1,4 +1,4 @@
-# Shared server settings for deployment and database restoration.
+# Shared server settings for deployment, backup and database restoration.
 base=/srv/personal-crm
 image=ghcr.io/kropush/personal-crm
 
@@ -42,7 +42,8 @@ lock_environment() {
     # Production cleanup may hold this lock briefly to protect the staging image.
     wait=30
   fi
-  flock -w "$wait" "$environment_lock" || fail "A deployment or database operation is already in progress for $environment."
+  flock -w "${1:-$wait}" "$environment_lock" ||
+    fail "A deployment or database operation is already in progress for $environment."
 }
 
 installed_app_tag() {
@@ -57,7 +58,7 @@ installed_app_tag() {
 
 backup_database() (
   local kind="$1" app_tag="$2"
-  local backup_dir="$root/backups" temp_file backup_file
+  local backup_dir="$root/backups" temp_file backup_file entry
 
   umask 077
   install -d -m 700 "$backup_dir"
@@ -75,6 +76,14 @@ backup_database() (
 
   mv -- "$temp_file" "$backup_file"
   log "Database backup saved: $backup_file"
+
+  if [[ "$kind" == pre-deploy || "$kind" == daily ]]; then
+    # Rotate each kind independently, once the new backup is safely in place.
+    find "$backup_dir" -maxdepth 1 -type f -name "$kind-*.dump" -printf '%T@ %f\0' |
+      sort -z -nr | tail -z -n +8 | while IFS= read -r -d '' entry; do
+        rm -- "$backup_dir/${entry#* }"
+      done
+  fi
 )
 
 load_initial_staging_database() {

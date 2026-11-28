@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up the personal CRM production database
+After=docker.service
+
+[Service]
+Type=oneshot
+User=crmapp
+ExecStart=/usr/bin/bash /srv/personal-crm/deploy/backup.sh
