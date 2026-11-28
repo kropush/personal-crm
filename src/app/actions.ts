@@ -14,6 +14,7 @@ import {
   setKeepInTouchFrequency,
   undoMarkContacted,
   updateContact,
+  type ContactDetails,
   type ContactGroupSelection,
 } from "@/lib/contacts";
 import { groupNameSchema } from "@/lib/group-validation";
@@ -60,6 +61,11 @@ function readContactValues(formData: FormData): ContactFormValues {
     howWeMet: readText(formData, "howWeMet"),
     phone: readText(formData, "phone"),
     email: readText(formData, "email"),
+    birthDate: {
+      day: readText(formData, "birthDay"),
+      month: readText(formData, "birthMonth"),
+      year: readText(formData, "birthYear"),
+    },
     groupIds: readTextList(formData, "groupIds"),
     newGroupName: readText(formData, "newGroupName"),
     newGroupNames: readTextList(formData, "newGroupNames"),
@@ -68,7 +74,7 @@ function readContactValues(formData: FormData): ContactFormValues {
 
 function validateContactValues(
   values: ContactFormValues,
-): ContactFormState | { details: z.infer<typeof contactSchema>; selection: ContactGroupSelection } {
+): ContactFormState | { details: ContactDetails; selection: ContactGroupSelection } {
   const parsed = contactSchema.safeParse(values);
   if (!parsed.success) {
     return { values, fieldErrors: toFieldErrors(parsed.error) };
@@ -87,8 +93,9 @@ function validateContactValues(
     return { values, fieldErrors: { newGroupName: names.error.issues[0].message } };
   }
 
+  const { birthDate, ...details } = parsed.data;
   return {
-    details: parsed.data,
+    details: { ...details, ...birthDate },
     selection: {
       groupIds: groupIds.filter((id) => id !== null),
       newGroupNames: names.data,
@@ -126,6 +133,7 @@ function toFieldErrors(
     howWeMet: fieldErrors.howWeMet?.[0],
     phone: fieldErrors.phone?.[0],
     email: fieldErrors.email?.[0],
+    birthDate: fieldErrors.birthDate?.[0],
   };
 }
 

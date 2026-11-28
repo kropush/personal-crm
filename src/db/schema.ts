@@ -33,6 +33,9 @@ export const contacts = pgTable(
     howWeMet: text("how_we_met"),
     phone: text(),
     email: text(),
+    birthDay: integer("birth_day"),
+    birthMonth: integer("birth_month"),
+    birthYear: integer("birth_year"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     keepInTouchFrequency: keepInTouchFrequency("keep_in_touch_frequency"),
     // When the frequency was chosen last: the countdown starts here
@@ -43,6 +46,13 @@ export const contacts = pgTable(
   },
   (table) => [
     unique("contacts_owner_id_id_unique").on(table.ownerId, table.id),
+    check(
+      "contacts_birth_date_check",
+      sql`(${table.birthDay} is null and ${table.birthMonth} is null and ${table.birthYear} is null)
+        or (${table.birthDay} is not null and ${table.birthMonth} is not null
+          and ${table.birthDay} between 1 and 31 and ${table.birthMonth} between 1 and 12
+          and (${table.birthYear} is null or ${table.birthYear} > 0))`,
+    ),
     check(
       "contacts_keep_in_touch_set_at_check",
       sql`(${table.keepInTouchFrequency} is null) = (${table.keepInTouchSetAt} is null)`,

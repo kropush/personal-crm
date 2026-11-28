@@ -63,6 +63,11 @@ async function EditContact({ params }: { params: Params }) {
             howWeMet: contact.howWeMet ?? "",
             phone: contact.phone ?? "",
             email: contact.email ?? "",
+            birthDate: {
+              day: String(contact.birthDay ?? ""),
+              month: String(contact.birthMonth ?? ""),
+              year: String(contact.birthYear ?? ""),
+            },
             groupIds: contactGroups.map((group) => String(group.id)),
             newGroupName: "",
             newGroupNames: [],

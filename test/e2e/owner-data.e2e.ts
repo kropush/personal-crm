@@ -14,13 +14,23 @@ test("the original contact and group URLs keep their data under the migration ow
   await expect(
     page.getByRole("region", { name: "Список контактов" }).getByText("1 контакт"),
   ).toBeVisible();
+  await expect(page.getByRole("region", { name: "Скоро день рождения" })).toHaveCount(0);
   await page.goto(legacyData.cardUrl);
   await expect(page.getByRole("heading", { name: legacyData.contact })).toBeVisible();
   await expect(page.getByText(legacyData.note)).toBeVisible();
   await expect(page.getByRole("button", { name: "Месяц", pressed: true })).toBeVisible();
+  await expect(page.getByRole("term").filter({ hasText: "Дата рождения" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: legacyData.group })).toHaveAttribute(
     "href",
     legacyData.groupUrl,
+  );
+  await page.getByRole("link", { name: "Изменить контакт" }).click();
+  const birthDate = page.getByRole("group", { name: "Дата рождения" });
+  for (const label of ["День", "Год"]) {
+    await expect(birthDate.getByLabel(label, { exact: true })).toHaveValue("");
+  }
+  await expect(birthDate.getByRole("combobox", { name: "Месяц", exact: true })).toHaveText(
+    "Не выбран",
   );
   await page.goto(legacyData.groupUrl);
   await expect(page.getByRole("heading", { name: legacyData.group })).toBeVisible();

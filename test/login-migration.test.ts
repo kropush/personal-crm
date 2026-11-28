@@ -44,7 +44,13 @@ describe.runIf(testPostgresPort > 0)("login migration", () => {
       ]);
       const ownerId = users[0].id;
       expect((await pool.query("select * from contacts order by id")).rows).toEqual(
-        contacts.map((contact) => ({ ...contact, owner_id: ownerId })),
+        contacts.map((contact) => ({
+          ...contact,
+          owner_id: ownerId,
+          birth_day: null,
+          birth_month: null,
+          birth_year: null,
+        })),
       );
       expect((await pool.query("select * from groups order by id")).rows).toEqual(
         groups.map((group) => ({ ...group, owner_id: ownerId })),

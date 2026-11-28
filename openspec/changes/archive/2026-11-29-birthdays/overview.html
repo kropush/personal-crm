@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Дни рождения · Обзор фичи</title>
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: "Inter Tight";
+        src: url("../../../src/assets/fonts/inter-tight-500.ttf") format("truetype");
+        font-weight: 400 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Inter Tight";
+        src: url("../../../src/assets/fonts/inter-tight-600.ttf") format("truetype");
+        font-weight: 600 700;
+        font-display: swap;
+      }
+      :root {
+        --color-white: #fff;
+        --color-paper: #f1efeb;
+        --color-ink: #0d0c14;
+        --color-ink-2: #4a4752;
+        --color-ink-3: #6b6874;
+        --color-line: #e2dfd9;
+        --color-line-2: #eeece8;
+        --color-night: #08081a;
+        --color-indigo: #4b47f2;
+        --color-violet: #8a4cf0;
+        --color-accent-num: #f07a4a;
+        --color-muted: rgb(13 12 20 / 0.05);
+        --color-background: var(--color-paper);
+        --color-foreground: var(--color-ink);
+        --color-card: var(--color-white);
+        --color-primary: var(--color-indigo);
+        --color-primary-foreground: var(--color-white);
+        --color-border: var(--color-line);
+        --color-muted-foreground: var(--color-ink-3);
+        --color-ring: var(--color-violet);
+        --font-inter-tight: "Inter Tight";
+        --font-jetbrains-mono: "JetBrains Mono";
+        --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+        --font-heading: var(--font-sans);
+        --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+        --text-title: 30px;
+        --text-title--line-height: 1.05;
+        --text-title--letter-spacing: -0.04em;
+        --text-subtitle: 20px;
+        --text-subtitle--line-height: 1.2;
+        --text-subtitle--letter-spacing: -0.025em;
+        --text-logo: 17px;
+        --text-logo--letter-spacing: -0.02em;
+        --text-label: 11px;
+        --tracking-label: 0.14em;
+        --radius: 0.75rem;
+        --radius-sm: calc(var(--radius) * 0.6);
+        --radius-card: 14px;
+        --radius-logo: 5px;
+        --shadow-card: 0 10px 24px -18px rgb(30 20 80 / 0.5);
+        --shadow-contact: 0 1px 0 rgb(0 0 0 / 0.04), 0 10px 24px -18px rgb(30 20 80 / 0.5);
+        --spacing: 0.25rem;
+        --text-sm: 0.875rem;
+        --text-base: 1rem;
+      }
+      @media (min-width: 48rem) {
+        :root {
+          --text-title: 40px;
+          --text-subtitle: 22px;
+          --text-logo: 20px;
+          --text-label: 12px;
+          --radius-card: 16px;
+          --radius-logo: 6px;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        background: var(--color-background);
+        color: var(--color-foreground);
+        font: 400 var(--text-base)/1.55 var(--font-sans);
+      }
+      .wrap {
+        width: min(100%, calc(var(--spacing) * 270));
+        margin-inline: auto;
+        padding-inline: calc(var(--spacing) * 5);
+      }
+      .masthead {
+        background: var(--color-night);
+        color: var(--color-white);
+      }
+      .masthead .wrap {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 2);
+        padding-block: calc(var(--spacing) * 4);
+        font-size: var(--text-logo);
+        font-weight: 600;
+        letter-spacing: var(--text-logo--letter-spacing);
+      }
+      .mark {
+        width: calc(var(--spacing) * 5);
+        height: calc(var(--spacing) * 5);
+        flex: none;
+        border-radius: var(--radius-logo);
+        background: linear-gradient(var(--color-indigo), var(--color-accent-num));
+      }
+      main {
+        padding-block: calc(var(--spacing) * 9) calc(var(--spacing) * 16);
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      figure,
+      dl {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-heading);
+        font-weight: 600;
+      }
+      h1 {
+        font-size: var(--text-title);
+        letter-spacing: var(--text-title--letter-spacing);
+        line-height: var(--text-title--line-height);
+      }
+      h2 {
+        margin-bottom: calc(var(--spacing) * 4);
+        font-size: var(--text-subtitle);
+        letter-spacing: var(--text-subtitle--letter-spacing);
+        line-height: var(--text-subtitle--line-height);
+      }
+      h3 {
+        font-size: var(--text-base);
+      }
+      section {
+        margin-top: calc(var(--spacing) * 12);
+      }
+      section:first-of-type {
+        margin-top: calc(var(--spacing) * 6);
+      }
+      section p + p {
+        margin-top: calc(var(--spacing) * 2);
+      }
+      .lead {
+        max-width: 64ch;
+        color: var(--color-ink-2);
+      }
+      .status,
+      .shortcut,
+      .toolbar,
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--spacing) * 2);
+      }
+      .status {
+        margin-block: calc(var(--spacing) * 4);
+        font-size: var(--text-sm);
+      }
+      .status span,
+      .mock-button {
+        display: inline-flex;
+        align-items: center;
+        padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background: var(--color-card);
+      }
+      .status strong {
+        color: var(--color-primary);
+      }
+      .shortcut {
+        gap: calc(var(--spacing) * 4);
+      }
+      a {
+        color: var(--color-primary);
+        text-underline-offset: calc(var(--spacing) * 0.75);
+      }
+      a:focus-visible,
+      .check:has(input:focus-visible) {
+        outline: 2px solid var(--color-ring);
+        outline-offset: calc(var(--spacing) * 0.5);
+      }
+      .screens,
+      .schemas,
+      .lookup,
+      .decisions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: calc(var(--spacing) * 4);
+      }
+      .screen {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      figcaption {
+        margin-bottom: calc(var(--spacing) * 2);
+        color: var(--color-ink-2);
+        font-weight: 600;
+      }
+      .device,
+      .rule,
+      .schema,
+      .lookup article,
+      .migration,
+      .check,
+      .decision {
+        background: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+      }
+      .device {
+        padding: calc(var(--spacing) * 4);
+        display: grid;
+        align-content: start;
+        flex: 1;
+        gap: calc(var(--spacing) * 3);
+        box-shadow: var(--shadow-contact);
+      }
+      .mock-title {
+        font-size: var(--text-subtitle);
+        line-height: var(--text-subtitle--line-height);
+        letter-spacing: var(--text-subtitle--letter-spacing);
+        font-weight: 600;
+      }
+      .mock-search,
+      .mock-field > div,
+      .mock-detail {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);
+        background: var(--color-background);
+        font-size: var(--text-sm);
+      }
+      .mock-search,
+      .mock-field > span,
+      .mock-detail dt {
+        color: var(--color-ink-2);
+      }
+      .mock-button,
+      .mock-field > span {
+        font-size: var(--text-sm);
+      }
+      .mock-button.primary {
+        background: var(--color-primary);
+        color: var(--color-primary-foreground);
+        border-color: var(--color-primary);
+      }
+      .is-new {
+        outline: 2px dashed var(--color-primary);
+        outline-offset: 2px;
+        border-radius: var(--radius-sm);
+      }
+      .mock-panel,
+      .mock-birth {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        padding: calc(var(--spacing) * 2.5);
+      }
+      .mock-label {
+        font: 600 var(--text-label)/1.35 var(--font-mono);
+        letter-spacing: var(--tracking-label);
+        text-transform: uppercase;
+        color: var(--color-muted-foreground);
+      }
+      .mock-panel.is-new .mock-label {
+        color: var(--color-primary);
+      }
+      .mock-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: calc(var(--spacing) * 2);
+        margin-top: calc(var(--spacing) * 1.5);
+        padding-top: calc(var(--spacing) * 1.5);
+        border-top: 1px solid var(--color-line-2);
+      }
+      .mock-row span:last-child {
+        font-size: var(--text-sm);
+        color: var(--color-ink-2);
+        text-align: right;
+      }
+      .date-fields {
+        margin-top: calc(var(--spacing) * 1.5);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: calc(var(--spacing) * 2);
+      }
+      .mock-field > div.blank {
+        background: var(--color-card);
+      }
+      .mock-detail {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+      }
+      .mock-detail dd {
+        margin: 0;
+      }
+      .legend {
+        margin-block: calc(var(--spacing) * 3);
+        gap: calc(var(--spacing) * 4);
+        color: var(--color-ink-2);
+        font-size: var(--text-sm);
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 1.5);
+      }
+      .legend i {
+        display: inline-block;
+        width: calc(var(--spacing) * 3);
+        height: calc(var(--spacing) * 3);
+        border-radius: var(--radius-logo);
+        border: 1px solid var(--color-border);
+        background: var(--color-card);
+      }
+      .legend .new-key {
+        border: 2px dashed var(--color-primary);
+      }
+      .rules {
+        display: grid;
+        gap: calc(var(--spacing) * 2.5);
+      }
+      .rule,
+      .lookup article,
+      .migration,
+      .decision {
+        padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+      }
+      .rule p,
+      .lookup p,
+      .migration p,
+      .decision p,
+      .intro {
+        color: var(--color-ink-2);
+      }
+      .example {
+        margin-top: calc(var(--spacing) * 2);
+        padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+        border-inline-start: 2px solid var(--color-primary);
+        background: var(--color-muted);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        color: var(--color-ink-2);
+        font-size: var(--text-sm);
+      }
+      .schema {
+        padding: calc(var(--spacing) * 3);
+        box-shadow: var(--shadow-card);
+      }
+      .schema h3 {
+        margin-bottom: calc(var(--spacing) * 2.5);
+        font-size: var(--text-subtitle);
+        letter-spacing: var(--text-subtitle--letter-spacing);
+      }
+      .db-table {
+        min-width: 0;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+      .db-table h4 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: calc(var(--spacing) * 1.5);
+        padding: var(--spacing) calc(var(--spacing) * 2);
+        background: var(--color-night);
+        color: var(--color-white);
+        font-size: var(--text-sm);
+      }
+      code {
+        font-family: var(--font-mono);
+        font-size: var(--text-sm);
+        overflow-wrap: anywhere;
+      }
+      .db-table ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .db-table li {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0 calc(var(--spacing) * 2);
+        padding: var(--spacing) calc(var(--spacing) * 2);
+        color: var(--color-ink-2);
+        border-top: 1px solid var(--color-line-2);
+        font-size: var(--text-sm);
+      }
+      .db-table .added {
+        color: var(--color-primary);
+        outline: 1px dashed var(--color-primary);
+        outline-offset: -2px;
+        background: var(--color-muted);
+      }
+      .connection {
+        margin-block: calc(var(--spacing) * 1.25);
+        color: var(--color-ink-2);
+        font-size: var(--text-sm);
+      }
+      .connection span {
+        color: var(--color-primary);
+      }
+      .branches {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: calc(var(--spacing) * 2);
+      }
+      .model-subtitle {
+        margin-top: calc(var(--spacing) * 5);
+        margin-bottom: calc(var(--spacing) * 2);
+      }
+      .migration {
+        margin-top: calc(var(--spacing) * 2);
+      }
+      .check-group {
+        margin-top: calc(var(--spacing) * 5);
+      }
+      .check-group h3 {
+        margin-bottom: calc(var(--spacing) * 2);
+      }
+      .check {
+        display: flex;
+        align-items: flex-start;
+        gap: calc(var(--spacing) * 2.5);
+        padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
+        cursor: pointer;
+      }
+      .check + .check {
+        margin-top: calc(var(--spacing) * 1.5);
+      }
+      .check input {
+        margin: var(--spacing) 0 0;
+        width: var(--text-base);
+        height: var(--text-base);
+        accent-color: var(--color-primary);
+        flex: none;
+      }
+      .step,
+      .expected {
+        display: block;
+        margin-top: var(--spacing);
+        color: var(--color-ink-2);
+        font-size: var(--text-sm);
+      }
+      .expected span {
+        color: var(--color-primary);
+        font-weight: 600;
+      }
+      .check:has(input:checked) {
+        border-color: var(--color-primary);
+      }
+      .decision ul {
+        color: var(--color-ink-2);
+        margin: calc(var(--spacing) * 2) 0 0;
+        padding-inline-start: calc(var(--spacing) * 4);
+      }
+      .decision li + li {
+        margin-top: calc(var(--spacing) * 1.5);
+      }
+      @media (max-width: 47.99rem) {
+        .screens,
+        .schemas,
+        .lookup,
+        .decisions {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 24rem) {
+        .wrap {
+          padding-inline: calc(var(--spacing) * 3);
+        }
+        .branches {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap"><span class="mark" aria-hidden="true"></span>Личная CRM</div>
+    </header>
+    <main class="wrap">
+      <h1>Дни рождения</h1>
+
+      <section aria-labelledby="summary">
+        <h2 id="summary">Коротко</h2>
+        <p class="lead">
+          В контакте можно записать день и месяц рождения и добавить год, если знаешь. На главной
+          будет видно, кого поздравить в ближайшие семь дней и сколько лет исполнится тем, чей год
+          рождения указан.
+        </p>
+        <div class="status">
+          <span><strong>Спроектирована</strong></span
+          ><span>Выполнено 0 из 7 задач</span><span>Автотесты запланированы</span>
+        </div>
+        <nav class="shortcut" aria-label="Быстрый переход">
+          <a href="#screens">Экраны</a><a href="#rules">Правила</a><a href="#data">Данные</a
+          ><a href="#checklist">Чек-лист</a>
+        </nav>
+      </section>
+
+      <section aria-labelledby="screens">
+        <h2 id="screens">Что появится на экранах</h2>
+        <p class="intro">Пример на 10 июня 2026 года по Москве.</p>
+        <div class="legend">
+          <span><i class="new-key" aria-hidden="true"></i>Новое</span
+          ><span><i aria-hidden="true"></i>Как было</span>
+        </div>
+        <div class="screens">
+          <figure class="screen">
+            <figcaption>Главная</figcaption>
+            <div class="device">
+              <div class="mock-title">Контакты</div>
+              <div class="mock-search">Найти по имени</div>
+              <div class="toolbar">
+                <span class="mock-button">Все группы</span
+                ><span class="mock-button">Список групп</span>
+              </div>
+              <div class="mock-panel is-new">
+                <div class="mock-label">Скоро день рождения</div>
+                <div class="mock-row">
+                  <strong>Анна Смирнова</strong><span>12 июня · 36 лет</span>
+                </div>
+                <div class="mock-row"><strong>Борис Орлов</strong><span>13 июня</span></div>
+              </div>
+              <div class="mock-panel">
+                <div class="mock-label">Пора связаться · 1</div>
+                <div class="mock-row">
+                  <strong>Вера Белова</strong><span>Раз в месяц · просрочено на 3 дня</span>
+                </div>
+              </div>
+              <div class="mock-label">Список контактов</div>
+            </div>
+          </figure>
+          <figure class="screen">
+            <figcaption>Карточка контакта</figcaption>
+            <div class="device">
+              <div class="toolbar"><span class="mock-button">Все контакты</span></div>
+              <div class="mock-title">Анна Смирнова</div>
+              <p class="intro">Коллега</p>
+              <div class="toolbar"><span class="mock-button">Изменить</span></div>
+              <div class="mock-panel">
+                <dl class="mock-detail is-new">
+                  <dt>Дата рождения</dt>
+                  <dd>12 июня 1990</dd>
+                </dl>
+              </div>
+              <div class="mock-label">Как часто общаться</div>
+              <div class="mock-label">Заметки</div>
+            </div>
+          </figure>
+          <figure class="screen">
+            <figcaption>Добавление контакта</figcaption>
+            <div class="device">
+              <div class="mock-title">Новый контакт</div>
+              <div class="mock-field">
+                <span>Имя</span>
+                <div>Борис Орлов</div>
+              </div>
+              <div class="mock-field">
+                <span>Кто это</span>
+                <div>Друг</div>
+              </div>
+              <div class="mock-birth is-new">
+                <strong>Дата рождения</strong>
+                <div class="date-fields">
+                  <div class="mock-field">
+                    <span>День</span>
+                    <div>13</div>
+                  </div>
+                  <div class="mock-field">
+                    <span>Месяц</span>
+                    <div>Июнь</div>
+                  </div>
+                  <div class="mock-field">
+                    <span>Год</span>
+                    <div class="blank">&nbsp;</div>
+                  </div>
+                </div>
+              </div>
+              <div class="toolbar">
+                <span class="mock-button primary">Сохранить контакт</span
+                ><span class="mock-button">Отмена</span>
+              </div>
+            </div>
+          </figure>
+          <figure class="screen">
+            <figcaption>Редактирование контакта</figcaption>
+            <div class="device">
+              <div class="mock-title">Изменить контакт</div>
+              <div class="mock-field">
+                <span>Имя</span>
+                <div>Анна Смирнова</div>
+              </div>
+              <div class="mock-field">
+                <span>Кто это</span>
+                <div>Коллега</div>
+              </div>
+              <div class="mock-birth is-new">
+                <strong>Дата рождения</strong>
+                <div class="date-fields">
+                  <div class="mock-field">
+                    <span>День</span>
+                    <div>12</div>
+                  </div>
+                  <div class="mock-field">
+                    <span>Месяц</span>
+                    <div>Июнь</div>
+                  </div>
+                  <div class="mock-field">
+                    <span>Год</span>
+                    <div>1990</div>
+                  </div>
+                </div>
+              </div>
+              <div class="toolbar">
+                <span class="mock-button primary">Сохранить изменения</span
+                ><span class="mock-button">Отмена</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="rules">
+        <h2 id="rules">Как это работает</h2>
+        <div class="rules">
+          <article class="rule">
+            <h3>День и месяц идут вместе</h3>
+            <p>
+              Год можно оставить пустым. Сохранённая дата видна в карточке и подставляется при
+              редактировании. Чтобы убрать дату, очисти все три поля.
+            </p>
+            <div class="example">Записал только 13 июня → в карточке будет «13 июня».</div>
+          </article>
+          <article class="rule">
+            <h3>Приложение проверяет дату при сохранении</h3>
+            <p>
+              Если дата невозможна или заполнена частично, ошибка появится возле поля. Введённые
+              значения останутся в форме.
+            </p>
+            <div class="example">
+              31 апреля вызовет ошибку. 29 февраля можно сохранить без года или с високосным годом.
+            </div>
+          </article>
+          <article class="rule">
+            <h3>Семь календарных дней по Москве</h3>
+            <p>
+              На главной видно дни рождения на сегодня и следующие шесть дней. Ближайшие идут
+              первыми. При одной дате порядок по имени. Нажатие на строку открывает карточку.
+            </p>
+            <div class="example">10 июня в блок попадают даты с 10 по 16 июня включительно.</div>
+          </article>
+          <article class="rule">
+            <h3>Возраст к ближайшему дню рождения</h3>
+            <p>
+              Если указан год, берём год ближайшего празднования и вычитаем год рождения. При пустом
+              годе в строке только имя и дата.
+            </p>
+            <div class="example">
+              28 декабря 2026 года у контакта, родившегося 2 января 1990 года, видно «2 января · 37
+              лет».
+            </div>
+          </article>
+          <article class="rule">
+            <h3>29 февраля видно каждый год</h3>
+            <p>
+              В невисокосный год в блоке показывается 28 февраля. В високосный год показывается 29
+              февраля. В карточке остаётся сохранённое 29 февраля.
+            </p>
+            <div class="example">
+              У контакта с датой 29 февраля 1992 года в феврале 2027 года будет «28 февраля · 35
+              лет».
+            </div>
+          </article>
+          <article class="rule">
+            <h3>У каждого свой список</h3>
+            <p>
+              Блок показывает контакты вошедшего пользователя и учитывает выбранную группу. При
+              поиске по имени или когда подходящих дат нет, блок скрывается.
+            </p>
+            <div class="example">
+              Если в группе «Друзья» скоро день рождения только у Бориса, после выбора группы в
+              блоке останется Борис.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="data">
+        <h2 id="data">Модель данных до и после</h2>
+        <p class="intro">
+          В базе у каждой записи контакта появятся три поля для даты рождения. Ниже показаны
+          ключевые поля и связи.
+        </p>
+        <div class="legend">
+          <span><i class="new-key" aria-hidden="true"></i>Новое</span
+          ><span><i aria-hidden="true"></i>Как было</span>
+        </div>
+        <div class="schemas">
+          <article class="schema">
+            <h3>Сейчас</h3>
+            <div class="db-table">
+              <h4><code>user</code> <span>Пользователи</span></h4>
+              <ul>
+                <li><code>id</code><span>номер пользователя</span></li>
+              </ul>
+            </div>
+            <p class="connection">
+              <span aria-hidden="true">↓</span> Владеет контактами и группами
+            </p>
+            <div class="db-table">
+              <h4><code>contacts</code> <span>Контакты</span></h4>
+              <ul>
+                <li><code>id</code><span>номер контакта</span></li>
+                <li><code>owner_id</code><span>владелец</span></li>
+                <li><code>name</code><span>имя</span></li>
+                <li><code>phone, email</code><span>телефон и почта</span></li>
+                <li><code>keep_in_touch_frequency</code><span>частота общения</span></li>
+              </ul>
+            </div>
+            <div class="branches">
+              <div>
+                <p class="connection"><span aria-hidden="true">↓</span> Заметки контакта</p>
+                <div class="db-table">
+                  <h4><code>notes</code> <span>Заметки</span></h4>
+                  <ul>
+                    <li><code>contact_id</code><span>контакт</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <p class="connection"><span aria-hidden="true">↓</span> Участие в группах</p>
+                <div class="db-table">
+                  <h4><code>contact_groups</code> <span>Участники</span></h4>
+                  <ul>
+                    <li><code>contact_id</code><span>контакт</span></li>
+                    <li><code>group_id</code><span>группа</span></li>
+                    <li><code>owner_id</code><span>владелец</span></li>
+                  </ul>
+                </div>
+                <p class="connection"><span aria-hidden="true">↓</span> Ведёт к группе</p>
+                <div class="db-table">
+                  <h4><code>groups</code> <span>Группы</span></h4>
+                  <ul>
+                    <li><code>id</code><span>номер группы</span></li>
+                    <li><code>owner_id</code><span>владелец</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="schema">
+            <h3>После</h3>
+            <div class="db-table">
+              <h4><code>user</code> <span>Пользователи</span></h4>
+              <ul>
+                <li><code>id</code><span>номер пользователя</span></li>
+              </ul>
+            </div>
+            <p class="connection">
+              <span aria-hidden="true">↓</span> Владеет контактами и группами
+            </p>
+            <div class="db-table">
+              <h4><code>contacts</code> <span>Контакты</span></h4>
+              <ul>
+                <li><code>id</code><span>номер контакта</span></li>
+                <li><code>owner_id</code><span>владелец</span></li>
+                <li><code>name</code><span>имя</span></li>
+                <li><code>phone, email</code><span>телефон и почта</span></li>
+                <li><code>keep_in_touch_frequency</code><span>частота общения</span></li>
+                <li class="added"><code>birth_day</code><span>день</span></li>
+                <li class="added"><code>birth_month</code><span>месяц</span></li>
+                <li class="added"><code>birth_year</code><span>год, если известен</span></li>
+              </ul>
+            </div>
+            <div class="branches">
+              <div>
+                <p class="connection"><span aria-hidden="true">↓</span> Заметки контакта</p>
+                <div class="db-table">
+                  <h4><code>notes</code> <span>Заметки</span></h4>
+                  <ul>
+                    <li><code>contact_id</code><span>контакт</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <p class="connection"><span aria-hidden="true">↓</span> Участие в группах</p>
+                <div class="db-table">
+                  <h4><code>contact_groups</code> <span>Участники</span></h4>
+                  <ul>
+                    <li><code>contact_id</code><span>контакт</span></li>
+                    <li><code>group_id</code><span>группа</span></li>
+                    <li><code>owner_id</code><span>владелец</span></li>
+                  </ul>
+                </div>
+                <p class="connection"><span aria-hidden="true">↓</span> Ведёт к группе</p>
+                <div class="db-table">
+                  <h4><code>groups</code> <span>Группы</span></h4>
+                  <ul>
+                    <li><code>id</code><span>номер группы</span></li>
+                    <li><code>owner_id</code><span>владелец</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="model-subtitle">Как приложение находит свои контакты</h3>
+        <div class="lookup">
+          <article>
+            <h3>Вошла Мария</h3>
+            <p>
+              У Анны Смирновой владелец Мария. Если дата подходит, Анна появится в блоке Марии. Её
+              карточка доступна по ссылке.
+            </p>
+          </article>
+          <article>
+            <h3>Вошёл Никита</h3>
+            <p>
+              У Анны другой владелец, поэтому запрос Никиты её пропускает. По прямой ссылке он
+              увидит «Контакт не найден».
+            </p>
+          </article>
+        </div>
+
+        <article class="migration">
+          <h3>Миграция · добавление даты рождения</h3>
+          <p>
+            Миграция (обновление структуры базы) добавит поля дня, месяца и года и проверку
+            допустимых сочетаний. У всех существующих контактов поля даты сначала будут пустыми.
+            Прежние данные, заметки, группы и настройки общения сохранятся.
+          </p>
+          <p>Обновление базы применяется отдельным шагом перед запуском новой версии приложения.</p>
+        </article>
+        <article class="migration">
+          <h3>Откат приложения</h3>
+          <p>
+            Можно вручную запустить прежнюю версию приложения. Новые столбцы и введённые даты
+            останутся в базе.
+          </p>
+        </article>
+      </section>
+
+      <section aria-labelledby="checklist">
+        <h2 id="checklist">Как проверить руками</h2>
+        <p class="intro">
+          Чек-лист на 20 сценариев для проверки после реализации. Для примеров с конкретным днём
+          ориентируйся на московское время. Для сценариев с переходом года и 29 февраля используй
+          тестовое окружение, когда его дата соответствует примеру.
+        </p>
+        <div class="check-group">
+          <h3>Сохранение даты</h3>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Полная дата при добавлении</strong
+              ><span class="step"
+                >Добавь контакт с датой 14 июня 1991 года. Заново открой карточку и форму
+                редактирования.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> В карточке видна полная дата. В форме подставлены
+                день, месяц и год.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>День и месяц без года</strong
+              ><span class="step"
+                >Добавь контакт с датой 14 июня и пустым годом. Открой карточку и форму
+                редактирования.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> В карточке видно «14 июня». В форме день и месяц
+                заполнены, год пустой.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Контакт без даты</strong
+              ><span class="step">Добавь контакт, оставив все части даты пустыми.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> Контакт сохраняется. Строки «Дата рождения» в
+                карточке нет.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Изменение даты</strong
+              ><span class="step"
+                >В контакте с датой 14 июня 1991 года сохрани 16 июня 1992 года. Открой карточку и
+                снова форму.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> Обе страницы показывают новую дату.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Убрал год</strong
+              ><span class="step"
+                >У контакта с датой 14 июня 1991 года очисти только год и сохрани.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> В карточке остаётся «14 июня», в форме год
+                пустой.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Очистил дату целиком</strong
+              ><span class="step"
+                >Открой контакт из блока «Скоро день рождения». Очисти все три части даты, сохрани и
+                вернись на главную.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> Строка о дате исчезает из карточки, контакт
+                уходит из блока и остаётся в общем списке.</span
+              ></span
+            >
+          </label>
+        </div>
+        <div class="check-group">
+          <h3>Ошибки при вводе</h3>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Невозможный день месяца</strong
+              ><span class="step"
+                >В новой карточке введи 31 апреля и нажми «Сохранить контакт».</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> Форма остаётся открытой с введёнными значениями.
+                У даты видна ошибка. Контакт не создан.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Дата введена частично</strong
+              ><span class="step"
+                >В контакте с датой 14 июня очисти только месяц и попробуй сохранить. Повтори с
+                одним лишь годом.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> В обоих случаях форма остаётся открытой с ошибкой
+                у даты. В карточке хранится прежнее «14 июня».</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>29 февраля с невисокосным годом рождения</strong
+              ><span class="step">Введи 29 февраля 1991 года и попробуй сохранить.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> У даты видна ошибка. Контакт с такой датой не
+                сохраняется.</span
+              ></span
+            >
+          </label>
+        </div>
+        <div class="check-group">
+          <h3>Кого видно на главной</h3>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Границы окна и сортировка</strong
+              ><span class="step"
+                >Для примера с 10 июня по Москве задай даты: Анне 10 июня, Вере и Борису 16 июня,
+                Галине 17 июня, Денису 9 июня. Оставь Елену без даты. Открой главную.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> Сверху вниз в блоке Анна, Борис, Вера. Остальные
+                видны в общем списке. Для проверки в любой день подставь сегодня, через 6 дней,
+                через 7 дней и вчера.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Новый день по Москве</strong
+              ><span class="step"
+                >Укажи дату, которая по Москве наступила сегодня. Открой главную в 23:59 по Москве и
+                снова в 00:01.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> До полуночи контакт есть в блоке. После полуночи
+                он исчезает из него.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Оба блока на главной</strong
+              ><span class="step"
+                >Подготовь один ближайший день рождения и один контакт, с которым пора связаться.
+                Открой главную и нажми на строку дня рождения.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> «Скоро день рождения» стоит над «Пора связаться».
+                Нажатие открывает нужную карточку.</span
+              ></span
+            >
+          </label>
+        </div>
+        <div class="check-group">
+          <h3>Возраст и смена года</h3>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Известный и неизвестный год</strong
+              ><span class="step"
+                >Для 10 июня 2026 года по Москве задай Анне 12 июня 1990 года, а Борису 13 июня без
+                года. Открой главную.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> У Анны видно «12 июня» и «36 лет». У Бориса видно
+                «13 июня», возраст отсутствует.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>День рождения в январе виден в декабре</strong
+              ><span class="step"
+                >Для 28 декабря 2026 года по Москве укажи дату рождения 2 января 1990 года. Открой
+                главную.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> В строке видно «2 января» и «37 лет».</span
+              ></span
+            >
+          </label>
+        </div>
+        <div class="check-group">
+          <h3>29 февраля</h3>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>29 февраля в обычном году</strong
+              ><span class="step"
+                >Для 26 февраля 2027 года по Москве задай дату рождения 29 февраля 1992 года. Открой
+                главную, затем карточку.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> В блоке видно «28 февраля» и «35 лет». В карточке
+                сохранено «29 февраля 1992».</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>29 февраля в високосном году</strong
+              ><span class="step"
+                >Для 26 февраля 2028 года по Москве задай 29 февраля без года. Открой главную, затем
+                карточку.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> В блоке и карточке видно «29 февраля». В строке
+                на главной возраст отсутствует.</span
+              ></span
+            >
+          </label>
+        </div>
+        <div class="check-group">
+          <h3>Поиск и группы</h3>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Поиск по имени</strong
+              ><span class="step">Когда блок виден, введи имя в поиск, а затем очисти строку.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> При поиске блок скрывается. После очистки
+                возвращается.</span
+              ></span
+            >
+          </label>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Фильтр группы</strong
+              ><span class="step"
+                >Задай ближайшие дни рождения контактам из двух разных групп. Выбери первую группу,
+                затем третью без подходящих дат, затем «Все группы».</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> В первой группе виден только её именинник. В
+                третьей блока нет. После сброса видны оба.</span
+              ></span
+            >
+          </label>
+        </div>
+        <div class="check-group">
+          <h3>Доступ к контактам</h3>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Два пользователя видят своих именинников</strong
+              ><span class="step"
+                >В разных браузерах войди под двумя адресами. У каждого создай по контакту с
+                ближайшим днём рождения. Под вторым адресом открой ссылку на карточку первого
+                контакта.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> Каждый видит в блоке только своего именинника. По
+                чужой ссылке видно «Контакт не найден».</span
+              ></span
+            >
+          </label>
+        </div>
+        <div class="check-group">
+          <h3>После обновления</h3>
+          <label class="check">
+            <input type="checkbox" />
+            <span
+              ><strong>Первое открытие после обновления</strong
+              ><span class="step"
+                >На тестовой базе с уже сохранёнными контактами, заметками, группами и настройками
+                общения открой после обновления главную, карточки и формы редактирования.</span
+              ><span class="expected"
+                ><span aria-hidden="true">→</span> Блок скрыт, поля даты рождения пустые. Прежние
+                данные, заметки, группы и настройки общения на месте.</span
+              ></span
+            >
+          </label>
+        </div>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions">Что агент решил сам</h2>
+        <div class="decisions">
+          <article class="decision">
+            <h3>Детали интерфейса</h3>
+            <ul>
+              <li>В обеих формах под подписью «Дата рождения» будут три отдельных поля.</li>
+              <li>
+                Сохранённую дату планируем показать среди сведений карточки. При пустой дате строка
+                скрывается.
+              </li>
+              <li>
+                Чтобы убрать дату, достаточно очистить все три поля. При ошибке значения останутся в
+                форме.
+              </li>
+            </ul>
+          </article>
+          <article class="decision">
+            <h3>Технические решения</h3>
+            <ul>
+              <li>День, месяц и год хранятся отдельно в существующей записи контакта.</li>
+              <li>
+                Приложение проверяет дату и считает ближайшие дни на сервере с московским часовым
+                поясом.
+              </li>
+              <li>Для доступа и группы используются текущие проверки проекта.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="questions">
+        <h2 id="questions">Что осталось неясным</h2>
+        <p>Открытых вопросов в плане нет.</p>
+      </section>
+    </main>
+  </body>
+</html>

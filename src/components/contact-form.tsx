@@ -1,14 +1,23 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { Select } from "@base-ui/react/select";
+import { Check, ChevronDown, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useId, useRef } from "react";
 
 import { createContactAction, updateContactAction } from "@/app/actions";
 import { ContactGroupFields } from "@/components/contact-group-fields";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { Group } from "@/db/schema";
@@ -20,10 +29,27 @@ const EMPTY_VALUES: ContactFormValues = {
   howWeMet: "",
   phone: "",
   email: "",
+  birthDate: { day: "", month: "", year: "" },
   groupIds: [],
   newGroupName: "",
   newGroupNames: [],
 };
+
+const BIRTH_MONTH_OPTIONS = [
+  "Не выбран",
+  "Январь",
+  "Февраль",
+  "Март",
+  "Апрель",
+  "Май",
+  "Июнь",
+  "Июль",
+  "Август",
+  "Сентябрь",
+  "Октябрь",
+  "Ноябрь",
+  "Декабрь",
+].map((label, index) => ({ label, value: index === 0 ? "" : String(index) }));
 
 type ContactFormProps = {
   groups: Group[];
@@ -46,7 +72,18 @@ function ContactFormFields({ contact, groups }: ContactFormProps) {
     { values: contact?.values ?? EMPTY_VALUES, fieldErrors: {} },
   );
   const formRef = useRef<HTMLFormElement>(null);
+  const birthDateId = useId();
+  const birthDayId = `${birthDateId}-day`;
+  const birthMonthId = `${birthDateId}-month`;
+  const birthMonthLabelId = `${birthMonthId}-label`;
+  const birthYearId = `${birthDateId}-year`;
+  const birthDateErrorId = `${birthDateId}-error`;
   const { values, fieldErrors, formError } = state;
+  const birthDateError = fieldErrors.birthDate;
+  const birthDateFieldProps = {
+    "aria-invalid": Boolean(birthDateError),
+    "aria-describedby": birthDateError ? birthDateErrorId : undefined,
+  };
 
   // After a failed save, put the cursor into the first field that needs fixing
   useEffect(() => {
@@ -138,6 +175,84 @@ function ContactFormFields({ contact, groups }: ContactFormProps) {
             <FieldError id="email-error">{fieldErrors.email}</FieldError>
           </Field>
         </div>
+
+        <FieldSet>
+          <FieldLegend variant="label">Дата рождения</FieldLegend>
+          <div className="grid grid-cols-4 gap-3">
+            <Field data-invalid={Boolean(birthDateError)}>
+              <FieldLabel htmlFor={birthDayId}>День</FieldLabel>
+              <Input
+                id={birthDayId}
+                name="birthDay"
+                inputMode="numeric"
+                defaultValue={values.birthDate.day}
+                autoComplete="off"
+                {...birthDateFieldProps}
+              />
+            </Field>
+            <Field className="col-span-2" data-invalid={Boolean(birthDateError)}>
+              <FieldLabel id={birthMonthLabelId} htmlFor={birthMonthId}>
+                Месяц
+              </FieldLabel>
+              {/* Use the submitted month as the default when the form is reset. */}
+              <Select.Root
+                key={values.birthDate.month}
+                name="birthMonth"
+                items={BIRTH_MONTH_OPTIONS}
+                defaultValue={values.birthDate.month}
+                modal={false}
+              >
+                <Select.Trigger
+                  id={birthMonthId}
+                  aria-labelledby={birthMonthLabelId}
+                  className="flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-card px-3 text-left text-base transition-colors outline-none hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm"
+                  {...birthDateFieldProps}
+                >
+                  <Select.Value className="truncate" />
+                  <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+                </Select.Trigger>
+                <Select.Portal>
+                  <Select.Positioner
+                    align="start"
+                    alignItemWithTrigger={false}
+                    sideOffset={4}
+                    className="z-50 w-(--anchor-width) min-w-36"
+                  >
+                    <Select.Popup
+                      aria-label="Месяц рождения"
+                      className="max-h-[min(var(--available-height),--spacing(64))] overflow-y-auto overscroll-contain rounded-card border border-line-2 bg-popover p-1 text-popover-foreground shadow-contact outline-none"
+                    >
+                      {BIRTH_MONTH_OPTIONS.map(({ label, value }) => (
+                        <Select.Item
+                          key={value}
+                          value={value}
+                          className="flex min-h-9 cursor-default items-center justify-between gap-2 rounded-lg px-2 text-sm outline-none data-highlighted:bg-muted data-selected:bg-primary/8 data-selected:text-primary max-sm:min-h-11"
+                        >
+                          <Select.ItemText>{label}</Select.ItemText>
+                          <Select.ItemIndicator>
+                            <Check aria-hidden className="size-4" />
+                          </Select.ItemIndicator>
+                        </Select.Item>
+                      ))}
+                    </Select.Popup>
+                  </Select.Positioner>
+                </Select.Portal>
+              </Select.Root>
+            </Field>
+            <Field data-invalid={Boolean(birthDateError)}>
+              <FieldLabel htmlFor={birthYearId}>Год</FieldLabel>
+              <Input
+                id={birthYearId}
+                name="birthYear"
+                inputMode="numeric"
+                defaultValue={values.birthDate.year}
+                autoComplete="off"
+                {...birthDateFieldProps}
+              />
+            </Field>
+          </div>
+          <FieldError id={birthDateErrorId}>{birthDateError}</FieldError>
+        </FieldSet>
 
         <FieldDescription>
           {contact

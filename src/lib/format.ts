@@ -37,6 +37,7 @@ export const FREQUENCY_LABELS: Record<KeepInTouchFrequency, string> = {
 };
 
 const dayForms = { one: "день", few: "дня", many: "дней" };
+const ageForms = { one: "год", few: "года", many: "лет" };
 
 type PluralForms = { one: string; few: string; many: string };
 
@@ -54,6 +55,16 @@ export function formatNumber(value: number) {
 
 export function formatDateTime(date: Date) {
   return dateTimeFormat.format(date);
+}
+
+export function formatBirthDate(day: number, month: number, year: number | null) {
+  // A leap-year anchor lets a date without a year keep February 29.
+  const dayMonth = dayMonthFormat.format(new Date(Date.UTC(2000, month - 1, day)));
+  return year === null ? dayMonth : `${dayMonth} ${year}`;
+}
+
+export function formatAge(age: number) {
+  return `${formatNumber(age)} ${pluralize(age, ageForms)}`;
 }
 
 // "2026-11-28" -> "28 ноября"; the year only when it is not the current one:
