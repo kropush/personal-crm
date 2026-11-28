@@ -34,17 +34,20 @@ previous_file="$root/release-previous"
 verified_images="$base/staging/verified-images"
 
 smoke_check() {
-  local url="$1"
+  local url="$1" attempt status
   shift
-  for _ in $(seq 1 30); do
-    # Quiet while the app is starting; the last attempt below shows the error
-    if curl -fs --max-time 5 "$@" "$url"; then
-      echo
+  for ((attempt = 1; attempt <= 30; attempt++)); do
+    if status="$(curl -s --max-time 5 --output /dev/null --write-out '%{http_code}' "$@" "$url")" &&
+      [[ "$status" == 200 ]]; then
+      log "HTTP 200 from $url"
       return 0
     fi
-    sleep 2
+    if ((attempt < 30)); then
+      sleep 2
+    fi
   done
-  curl -fsS --max-time 5 "$@" "$url"
+  log "Expected HTTP 200 from $url, received ${status:-no response}."
+  return 1
 }
 
 prune_old_images() (
