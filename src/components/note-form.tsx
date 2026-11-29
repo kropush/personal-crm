@@ -6,7 +6,8 @@ import { useActionState, useState } from "react";
 import { addNoteAction } from "@/app/actions";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { NOTE_MAX_LENGTH, type NoteFormState } from "@/lib/validation";
+import { NOTE_MAX_LENGTH } from "@/lib/form-constants";
+import type { NoteFormState } from "@/lib/validation";
 
 const initialState: NoteFormState = { body: "", savedCount: 0 };
 

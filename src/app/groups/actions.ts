@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect, RedirectType } from "next/navigation";
 
+import { SAVE_FAILED_MESSAGE } from "@/lib/form-constants";
 import {
   groupNameSchema,
   type GroupFormState,
@@ -11,7 +12,7 @@ import {
 import { createGroup, deleteGroup, renameGroup, setGroupMember } from "@/lib/groups";
 import { logError } from "@/lib/loggable-error";
 import { requireUser } from "@/lib/session";
-import { recordIdSchema, SAVE_FAILED_MESSAGE, type DeleteFormState } from "@/lib/validation";
+import { recordIdSchema, type DeleteFormState } from "@/lib/validation";
 
 const GROUP_NOT_FOUND_MESSAGE = "Группа не найдена";
 const CONTACT_NOT_FOUND_MESSAGE = "Контакт не найден";

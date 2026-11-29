@@ -17,8 +17,8 @@ import {
   formatDueDate,
   formatOverdue,
 } from "@/lib/format";
+import { SAVE_FAILED_MESSAGE } from "@/lib/form-constants";
 import { cn } from "@/lib/utils";
-import { SAVE_FAILED_MESSAGE } from "@/lib/validation";
 
 // The switch needs a value for "Не задано" too
 const NONE = "none";

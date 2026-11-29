@@ -1,7 +1,7 @@
 import { startTransition, useEffect, useEffectEvent, useState } from "react";
 
 import { markContactedAction, undoMarkContactedAction } from "@/app/actions";
-import { SAVE_FAILED_MESSAGE } from "@/lib/validation";
+import { SAVE_FAILED_MESSAGE } from "@/lib/form-constants";
 
 // How long "Отменить" stays after "Связался", in the card and in the block
 export const UNDO_WINDOW_MS = 5000;

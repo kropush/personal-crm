@@ -17,6 +17,7 @@ import {
   type ContactDetails,
   type ContactGroupSelection,
 } from "@/lib/contacts";
+import { SAVE_FAILED_MESSAGE } from "@/lib/form-constants";
 import { groupNameSchema } from "@/lib/group-validation";
 import { logError } from "@/lib/loggable-error";
 import { requireUser } from "@/lib/session";
@@ -26,7 +27,6 @@ import {
   noteSchema,
   parseRecordId,
   recordIdSchema,
-  SAVE_FAILED_MESSAGE,
   undoMarkContactedSchema,
   type ContactFormState,
   type ContactFormValues,
