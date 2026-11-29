@@ -21,7 +21,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { Group } from "@/db/schema";
-import { CONTACT_LIMITS, type ContactFormValues } from "@/lib/validation";
+import { CONTACT_LIMITS } from "@/lib/form-constants";
+import type { ContactFormValues } from "@/lib/validation";
 
 const EMPTY_VALUES: ContactFormValues = {
   name: "",

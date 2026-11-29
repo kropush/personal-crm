@@ -2,20 +2,7 @@ import { z } from "zod";
 
 import { KEEP_IN_TOUCH_FREQUENCIES } from "@/db/keep-in-touch";
 import { isLeapYear } from "@/lib/calendar";
-
-export const CONTACT_LIMITS = {
-  name: 120,
-  about: 200,
-  howWeMet: 500,
-  phone: 40,
-  email: 254,
-} as const;
-
-export const NOTE_MAX_LENGTH = 5000;
-
-// Also shown by the browser when a request does not reach the server at all
-export const SAVE_FAILED_MESSAGE =
-  "Не удалось сохранить. Проверьте, что база данных запущена, и попробуйте ещё раз.";
+import { CONTACT_LIMITS, NOTE_MAX_LENGTH } from "@/lib/form-constants";
 
 const MAX_POSTGRES_INTEGER = 2_147_483_647;
 const DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
