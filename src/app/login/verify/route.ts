@@ -14,7 +14,6 @@ export async function GET(request: Request) {
   const headers = new Headers({
     Location: new URL(cookies?.length ? "/" : "/login?expired=1", appOrigin()).href,
     "Cache-Control": "no-store",
-    "Referrer-Policy": "no-referrer",
   });
   for (const cookie of cookies ?? []) headers.append("Set-Cookie", cookie);
   return new Response(null, { status: 303, headers });
